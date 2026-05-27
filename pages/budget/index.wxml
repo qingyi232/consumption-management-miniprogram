@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="budget-header-card card">
+    <text class="budget-title">月度预算</text>
+    <text class="budget-desc">设置每月支出上限，接近预算时会收到提醒</text>
+  </view>
+
+  <!-- 预算开关 -->
+  <view class="card">
+    <view class="setting-row">
+      <text class="setting-label">启用预算提醒</text>
+      <switch checked="{{enabled}}" bindchange="toggleBudget" color="#52b788" />
+    </view>
+  </view>
+
+  <!-- 预算金额 -->
+  <view class="card" wx:if="{{enabled}}">
+    <text class="section-title">每月预算金额</text>
+    <view class="amount-input-wrap">
+      <text class="amount-prefix">¥</text>
+      <input class="budget-amount-input" type="digit" placeholder="请输入预算金额" value="{{budgetAmount}}" bindinput="onBudgetInput" />
+    </view>
+
+    <!-- 快捷金额 -->
+    <view class="quick-amounts">
+      <text class="quick-btn {{budgetAmount == '1000' ? 'active' : ''}}" bindtap="setQuickAmount" data-amount="1000">¥1000</text>
+      <text class="quick-btn {{budgetAmount == '1500' ? 'active' : ''}}" bindtap="setQuickAmount" data-amount="1500">¥1500</text>
+      <text class="quick-btn {{budgetAmount == '2000' ? 'active' : ''}}" bindtap="setQuickAmount" data-amount="2000">¥2000</text>
+      <text class="quick-btn {{budgetAmount == '2500' ? 'active' : ''}}" bindtap="setQuickAmount" data-amount="2500">¥2500</text>
+      <text class="quick-btn {{budgetAmount == '3000' ? 'active' : ''}}" bindtap="setQuickAmount" data-amount="3000">¥3000</text>
+    </view>
+  </view>
+
+  <!-- 本月预算使用情况 -->
+  <view class="card" wx:if="{{enabled && budgetAmount > 0}}">
+    <text class="section-title">本月使用情况</text>
+    <view class="usage-info">
+      <view class="usage-row">
+        <text class="usage-label">月预算</text>
+        <text class="usage-value">¥{{budgetAmountText}}</text>
+      </view>
+      <view class="usage-row">
+        <text class="usage-label">已支出</text>
+        <text class="usage-value text-red">¥{{monthExpense}}</text>
+      </view>
+      <view class="usage-row">
+        <text class="usage-label">剩余可用</text>
+        <text class="usage-value {{remaining >= 0 ? 'text-green' : 'text-red'}}">¥{{remainingText}}</text>
+      </view>
+    </view>
+    <view class="progress-section">
+      <view class="progress-bar-lg">
+        <view class="progress-fill-lg {{usagePercent >= 80 ? 'danger' : ''}}" style="width: {{usagePercent > 100 ? 100 : usagePercent}}%"></view>
+      </view>
+      <text class="progress-text {{usagePercent >= 80 ? 'text-red' : ''}}">已使用 {{usagePercent}}%</text>
+    </view>
+    <view class="daily-tip" wx:if="{{remaining > 0}}">
+      <image class="tip-icon" src="/images/icons/lightbulb.svg" mode="aspectFit" />
+      <text>本月还剩 {{daysLeft}} 天，日均可消费 ¥{{dailyBudget}}</text>
+    </view>
+    <view class="daily-tip warn" wx:if="{{remaining < 0}}">
+      <image class="tip-icon" src="/images/icons/warning.svg" mode="aspectFit" />
+      <text>本月支出已超出预算 ¥{{overBudgetText}}</text>
+    </view>
+  </view>
+
+  <button class="btn-primary save-btn" wx:if="{{enabled}}" bindtap="saveBudget">保存设置</button>
+</view>

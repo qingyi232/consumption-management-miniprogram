@@ -1,0 +1,225 @@
+.greeting-card {
+  background: linear-gradient(135deg, #52b788, #74c69d);
+  color: #ffffff;
+  padding: 36rpx 32rpx;
+}
+
+.greeting-row {
+  display: flex;
+  align-items: center;
+}
+
+.greeting-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.greeting-date {
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.overview-card {
+  padding: 32rpx;
+}
+
+.overview-tabs {
+  display: flex;
+  margin-bottom: 28rpx;
+  background: #f0f4f3;
+  border-radius: 20rpx;
+  padding: 4rpx;
+}
+
+.overview-tab {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  font-size: 26rpx;
+  color: #999;
+  border-radius: 18rpx;
+  transition: all 0.3s;
+}
+
+.overview-tab.active {
+  background: #ffffff;
+  color: #52b788;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.overview-balance {
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.balance-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.balance-amount {
+  font-size: 56rpx;
+  font-weight: 700;
+}
+
+.overview-detail {
+  display: flex;
+  align-items: center;
+}
+
+.overview-item {
+  flex: 1;
+  text-align: center;
+}
+
+.overview-item-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.overview-item-amount {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.overview-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #e8ebe9;
+}
+
+.budget-progress {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f0f4f3;
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.budget-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.budget-percent {
+  font-size: 24rpx;
+  color: #52b788;
+  font-weight: 500;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #f0f4f3;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #52b788, #74c69d);
+  border-radius: 6rpx;
+  transition: width 0.5s ease;
+}
+
+.progress-fill.danger {
+  background: linear-gradient(90deg, #e76f51, #f4845f);
+}
+
+.entry-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.entry-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.entry-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-bottom: 12rpx;
+}
+
+.entry-name {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.view-all {
+  font-size: 24rpx;
+  color: #52b788;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-left {
+  display: flex;
+  align-items: center;
+}
+
+.record-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  width: 64rpx;
+  height: 64rpx;
+  background: #f8faf9;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.record-category {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.record-note {
+  max-width: 300rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-amount {
+  font-size: 32rpx;
+  font-weight: 600;
+}

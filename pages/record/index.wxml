@@ -1,0 +1,58 @@
+<view class="container">
+  <!-- 收支类型切换 -->
+  <view class="type-switch">
+    <view class="type-tab {{type === 'expense' ? 'active expense-active' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+    <view class="type-tab {{type === 'income' ? 'active income-active' : ''}}" bindtap="switchType" data-type="income">收入</view>
+  </view>
+
+  <!-- 金额输入 -->
+  <view class="amount-card card">
+    <text class="amount-label">金额</text>
+    <view class="amount-input-row">
+      <text class="amount-symbol">¥</text>
+      <input class="amount-input" type="digit" placeholder="0.00" placeholder-style="color:#ccc;" value="{{amount}}" bindinput="onAmountInput" focus="{{amountFocus}}" cursor-spacing="20" cursor-color="#52b788" />
+    </view>
+  </view>
+
+  <!-- 分类选择 -->
+  <view class="category-card card">
+    <text class="section-title">选择分类</text>
+    <view class="category-grid">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="category-item {{selectedCategory === item.id ? 'selected' : ''}}"
+        bindtap="selectCategory"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+        data-icon="{{item.icon}}"
+      >
+        <view class="category-icon-wrap {{selectedCategory === item.id ? 'selected-icon' : ''}}">
+          <image class="category-icon-img" src="{{item.icon}}" mode="aspectFit" />
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期和备注 -->
+  <view class="extra-card card">
+    <picker mode="date" value="{{date}}" end="{{maxDate}}" bindchange="onDateChange">
+      <view class="form-item">
+        <text class="form-label">日期</text>
+        <view class="form-value-row">
+          <text class="form-value">{{dateText}}</text>
+          <text class="form-arrow">›</text>
+        </view>
+      </view>
+    </picker>
+    <view class="divider"></view>
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="添加备注（可选）" value="{{remark}}" bindinput="onRemarkInput" maxlength="50" />
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <button class="btn-primary save-btn" bindtap="saveRecord">保存</button>
+</view>

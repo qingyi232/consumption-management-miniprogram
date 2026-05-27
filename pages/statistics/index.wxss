@@ -1,0 +1,183 @@
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 40rpx;
+}
+
+.month-arrow {
+  font-size: 40rpx;
+  color: #52b788;
+  padding: 8rpx 16rpx;
+  font-weight: 600;
+}
+
+.month-arrow.disabled {
+  color: #ddd;
+}
+
+.month-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2d3436;
+}
+
+.summary-card {
+  padding: 28rpx 24rpx;
+}
+
+.summary-row {
+  display: flex;
+}
+
+.summary-block {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-label {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.summary-amount {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.stat-type-switch {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+
+.stat-type-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #999;
+  border-bottom: 4rpx solid transparent;
+}
+
+.stat-type-tab.active {
+  color: #52b788;
+  font-weight: 600;
+  border-bottom-color: #52b788;
+}
+
+.chart-card {
+  padding: 32rpx;
+}
+
+.ring-chart-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.ring-canvas {
+  width: 280rpx;
+  height: 280rpx;
+}
+
+.legend-list {
+  margin-top: 16rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 4rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.legend-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.legend-name {
+  font-size: 26rpx;
+  color: #666;
+  flex: 1;
+}
+
+.legend-percent {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 16rpx;
+}
+
+.legend-amount {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #2d3436;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.rank-left {
+  display: flex;
+  align-items: center;
+  width: 220rpx;
+  flex-shrink: 0;
+}
+
+.rank-index {
+  font-size: 26rpx;
+  color: #999;
+  width: 36rpx;
+  text-align: center;
+}
+
+.rank-icon {
+  font-size: 28rpx;
+  margin: 0 12rpx;
+}
+
+.rank-name {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.rank-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.rank-bar-wrap {
+  flex: 1;
+  height: 16rpx;
+  background: #f0f4f3;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-right: 16rpx;
+}
+
+.rank-bar {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.5s ease;
+}
+
+.rank-amount {
+  font-size: 24rpx;
+  color: #2d3436;
+  font-weight: 500;
+  min-width: 120rpx;
+  text-align: right;
+}

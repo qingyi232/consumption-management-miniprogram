@@ -1,0 +1,121 @@
+.profile-header {
+  display: flex;
+  align-items: center;
+  padding: 48rpx 32rpx 40rpx;
+  background: linear-gradient(135deg, #52b788, #74c69d);
+  border-radius: 0 0 40rpx 40rpx;
+  margin: -24rpx -32rpx 24rpx;
+  padding-top: 72rpx;
+}
+
+.avatar-wrap {
+  margin-right: 24rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: #ffffff;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.nickname-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-right: 12rpx;
+}
+
+.edit-icon {
+  font-size: 24rpx;
+}
+
+.join-text {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.stats-card {
+  margin-top: -16rpx;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+}
+
+.stats-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stats-value {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.stats-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #e8ebe9;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-name {
+  font-size: 30rpx;
+  color: #2d3436;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+.footer {
+  text-align: center;
+  padding: 40rpx 0 20rpx;
+}

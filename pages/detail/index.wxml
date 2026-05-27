@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar card">
+    <view class="filter-tabs">
+      <text class="filter-tab {{filter === 'all' ? 'active' : ''}}" bindtap="setFilter" data-filter="all">全部</text>
+      <text class="filter-tab {{filter === 'expense' ? 'active' : ''}}" bindtap="setFilter" data-filter="expense">支出</text>
+      <text class="filter-tab {{filter === 'income' ? 'active' : ''}}" bindtap="setFilter" data-filter="income">收入</text>
+    </view>
+    <!-- 月份选择 -->
+    <picker mode="date" fields="month" value="{{currentMonth}}" bindchange="onMonthChange">
+      <view class="month-picker">
+        <text>{{monthText}}</text>
+        <text class="picker-arrow">▾</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 月度汇总 -->
+  <view class="month-summary card">
+    <view class="summary-item">
+      <text class="summary-label">收入</text>
+      <text class="summary-value text-green">¥{{monthIncome}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-label">支出</text>
+      <text class="summary-value text-red">¥{{monthExpense}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-label">结余</text>
+      <text class="summary-value {{monthBalance >= 0 ? 'text-green' : 'text-red'}}">¥{{monthBalanceText}}</text>
+    </view>
+  </view>
+
+  <!-- 账单导出 -->
+  <view class="export-actions">
+    <view class="export-btn" bindtap="exportBillText">
+      <image class="export-icon" src="/images/icons/clipboard.svg" mode="aspectFit" />
+      <text>复制文本</text>
+    </view>
+    <view class="export-btn" bindtap="exportBillImage">
+      <image class="export-icon" src="/images/icons/image.svg" mode="aspectFit" />
+      <text>保存图片</text>
+    </view>
+  </view>
+
+  <!-- 隐藏 Canvas 用于生成图片 -->
+  <canvas type="2d" id="billCanvas" class="bill-canvas"></canvas>
+
+  <!-- 记录列表 -->
+  <view wx:if="{{groupedRecords.length === 0}}" class="empty-state card">
+    <image class="empty-icon-img" src="/images/icons/empty-list.svg" mode="aspectFit" />
+    <text class="empty-text">暂无{{filter === 'income' ? '收入' : filter === 'expense' ? '支出' : ''}}记录</text>
+  </view>
+
+  <view wx:for="{{groupedRecords}}" wx:key="date" class="day-group">
+    <view class="day-header">
+      <text class="day-date">{{item.dateLabel}}</text>
+      <text class="day-total text-gray text-sm">
+        {{item.dayExpense > 0 ? '支出 ¥' + item.dayExpenseText : ''}}
+        {{item.dayIncome > 0 ? '  收入 ¥' + item.dayIncomeText : ''}}
+      </text>
+    </view>
+    <view class="day-records card">
+      <view wx:for="{{item.records}}" wx:for-item="record" wx:key="_id" class="record-item" bindlongpress="deleteRecord" data-id="{{record._id}}">
+        <view class="record-left">
+          <image class="record-icon-img" src="{{record.icon}}" mode="aspectFit" />
+          <view class="record-info">
+            <text class="record-category">{{record.categoryName}}</text>
+            <text class="record-remark text-gray text-sm" wx:if="{{record.remark}}">{{record.remark}}</text>
+          </view>
+        </view>
+        <text class="record-amount {{record.type === 'income' ? 'text-green' : 'text-red'}}">
+          {{record.type === 'income' ? '+' : '-'}}¥{{record.amountText}}
+        </text>
+      </view>
+    </view>
+  </view>
+</view>

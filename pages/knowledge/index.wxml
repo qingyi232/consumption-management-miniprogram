@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="page-intro">
+    <view class="intro-title-row">
+      <image class="intro-title-icon" src="/images/icons/lightbulb.svg" mode="aspectFit" />
+      <text class="intro-title">理财小课堂</text>
+    </view>
+    <text class="intro-desc">学习基础理财知识，培养科学消费习惯</text>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view class="tag-scroll" scroll-x>
+    <view class="tag-list">
+      <text class="knowledge-tag {{activeTag === 'all' ? 'active' : ''}}" bindtap="filterTag" data-tag="all">全部</text>
+      <text class="knowledge-tag {{activeTag === 'basics' ? 'active' : ''}}" bindtap="filterTag" data-tag="basics">理财基础</text>
+      <text class="knowledge-tag {{activeTag === 'saving' ? 'active' : ''}}" bindtap="filterTag" data-tag="saving">储蓄技巧</text>
+      <text class="knowledge-tag {{activeTag === 'consume' ? 'active' : ''}}" bindtap="filterTag" data-tag="consume">理性消费</text>
+      <text class="knowledge-tag {{activeTag === 'invest' ? 'active' : ''}}" bindtap="filterTag" data-tag="invest">投资入门</text>
+    </view>
+  </scroll-view>
+
+  <!-- 知识卡片列表 -->
+  <view wx:for="{{filteredCards}}" wx:key="id" class="knowledge-card card" bindtap="toggleCard" data-id="{{item.id}}">
+    <view class="card-header">
+      <image class="card-emoji-img" src="{{item.iconPath}}" mode="aspectFit" />
+      <view class="card-title-wrap">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-tag-label">{{item.tagName}}</text>
+      </view>
+      <text class="card-expand">{{item.expanded ? '▴' : '▾'}}</text>
+    </view>
+    <view class="card-summary" wx:if="{{!item.expanded}}">
+      <text>{{item.summary}}</text>
+    </view>
+    <view class="card-content" wx:if="{{item.expanded}}">
+      <text>{{item.content}}</text>
+    </view>
+    <view class="card-tips" wx:if="{{item.expanded && item.tips}}">
+      <view class="tips-title-row">
+        <image class="tips-title-icon" src="/images/icons/lightbulb.svg" mode="aspectFit" />
+        <text class="tips-title">实用建议</text>
+      </view>
+      <text class="tips-text">{{item.tips}}</text>
+    </view>
+  </view>
+</view>

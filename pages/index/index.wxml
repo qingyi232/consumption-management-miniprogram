@@ -1,0 +1,102 @@
+<view class="container">
+  <!-- 顶部问候 -->
+  <view class="greeting-card card">
+    <view class="greeting-row">
+      <view class="greeting-info">
+        <view class="greeting-text-row">
+          <text class="greeting-text">{{greeting}}，{{nickname}}</text>
+          <image class="greeting-wave" src="/images/icons/wave.svg" mode="aspectFit" />
+        </view>
+        <text class="greeting-date">{{today}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收支总览卡片 -->
+  <view class="overview-card card">
+    <view class="overview-tabs">
+      <text class="overview-tab {{period === 'week' ? 'active' : ''}}" bindtap="switchPeriod" data-period="week">本周</text>
+      <text class="overview-tab {{period === 'month' ? 'active' : ''}}" bindtap="switchPeriod" data-period="month">本月</text>
+    </view>
+    <view class="overview-balance">
+      <text class="balance-label">结余</text>
+      <text class="balance-amount {{balance >= 0 ? 'text-green' : 'text-red'}}">¥{{balanceText}}</text>
+    </view>
+    <view class="overview-detail">
+      <view class="overview-item">
+        <text class="overview-item-label">收入</text>
+        <text class="overview-item-amount text-green">¥{{incomeText}}</text>
+      </view>
+      <view class="overview-divider"></view>
+      <view class="overview-item">
+        <text class="overview-item-label">支出</text>
+        <text class="overview-item-amount text-red">¥{{expenseText}}</text>
+      </view>
+    </view>
+    <!-- 预算进度条 -->
+    <view class="budget-progress" wx:if="{{budgetEnabled && period === 'month'}}">
+      <view class="budget-header">
+        <text class="budget-label">月预算 ¥{{budgetAmount}}</text>
+        <text class="budget-percent {{budgetRatio >= 80 ? 'text-red' : ''}}">已用 {{budgetRatio}}%</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill {{budgetRatio >= 80 ? 'danger' : ''}}" style="width: {{budgetRatio > 100 ? 100 : budgetRatio}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能入口 -->
+  <view class="quick-entry card">
+    <text class="section-title">功能</text>
+    <view class="entry-grid">
+      <view class="entry-item" bindtap="goTo" data-url="/pages/statistics/index">
+        <view class="entry-icon" style="background: rgba(69, 123, 157, 0.12);">
+          <image class="entry-svg" src="/images/icons/chart.svg" mode="aspectFit" />
+        </view>
+        <text class="entry-name">统计</text>
+      </view>
+      <view class="entry-item" bindtap="goTo" data-url="/pages/budget/index">
+        <view class="entry-icon" style="background: rgba(82, 183, 136, 0.12);">
+          <image class="entry-svg" src="/images/icons/credit-card.svg" mode="aspectFit" />
+        </view>
+        <text class="entry-name">预算</text>
+      </view>
+      <view class="entry-item" bindtap="goTo" data-url="/pages/savings/index">
+        <view class="entry-icon" style="background: rgba(244, 162, 97, 0.12);">
+          <image class="entry-svg" src="/images/icons/target.svg" mode="aspectFit" />
+        </view>
+        <text class="entry-name">储蓄</text>
+      </view>
+      <view class="entry-item" bindtap="goTo" data-url="/pages/knowledge/index">
+        <view class="entry-icon" style="background: rgba(156, 136, 255, 0.12);">
+          <image class="entry-svg" src="/images/icons/book.svg" mode="aspectFit" />
+        </view>
+        <text class="entry-name">理财知识</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="recent-card card">
+    <view class="flex-between">
+      <text class="section-title">最近记录</text>
+      <text class="view-all" bindtap="goToDetail">查看全部</text>
+    </view>
+    <view wx:if="{{recentRecords.length === 0}}" class="empty-state">
+      <image class="empty-icon-img" src="/images/icons/empty-record.svg" mode="aspectFit" />
+      <text class="empty-text">暂无记录，快去记一笔吧</text>
+    </view>
+    <view wx:for="{{recentRecords}}" wx:key="_id" class="record-item">
+      <view class="record-left">
+        <image class="record-icon-img" src="{{item.icon}}" mode="aspectFit" />
+        <view class="record-info">
+          <text class="record-category">{{item.categoryName}}</text>
+          <text class="record-note text-gray text-sm">{{item.remark || item.date}}</text>
+        </view>
+      </view>
+      <text class="record-amount {{item.type === 'income' ? 'text-green' : 'text-red'}}">
+        {{item.type === 'income' ? '+' : '-'}}¥{{item.amountText}}
+      </text>
+    </view>
+  </view>
+</view>

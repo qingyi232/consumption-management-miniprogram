@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 月份切换 -->
+  <view class="month-nav card">
+    <view class="month-arrow" bindtap="prevMonth">‹</view>
+    <text class="month-title">{{monthText}}</text>
+    <view class="month-arrow {{isCurrentMonth ? 'disabled' : ''}}" bindtap="nextMonth">›</view>
+  </view>
+
+  <!-- 收支总览 -->
+  <view class="summary-card card">
+    <view class="summary-row">
+      <view class="summary-block">
+        <text class="summary-label">总收入</text>
+        <text class="summary-amount text-green">¥{{incomeText}}</text>
+      </view>
+      <view class="summary-block">
+        <text class="summary-label">总支出</text>
+        <text class="summary-amount text-red">¥{{expenseText}}</text>
+      </view>
+      <view class="summary-block">
+        <text class="summary-label">结余</text>
+        <text class="summary-amount {{balance >= 0 ? 'text-green' : 'text-red'}}">¥{{balanceText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类统计切换 -->
+  <view class="stat-type-switch">
+    <text class="stat-type-tab {{statType === 'expense' ? 'active' : ''}}" bindtap="switchStatType" data-type="expense">支出分析</text>
+    <text class="stat-type-tab {{statType === 'income' ? 'active' : ''}}" bindtap="switchStatType" data-type="income">收入分析</text>
+  </view>
+
+  <!-- 图表区：Canvas 环形图 -->
+  <view class="chart-card card" wx:if="{{categoryList.length > 0}}">
+    <view class="ring-chart-wrap">
+      <canvas type="2d" id="ringChart" class="ring-canvas"></canvas>
+    </view>
+
+    <!-- 图例 -->
+    <view class="legend-list">
+      <view wx:for="{{categoryList}}" wx:key="categoryId" class="legend-item">
+        <view class="legend-dot" style="background: {{item.color}};"></view>
+        <image class="legend-icon-img" src="{{item.icon}}" mode="aspectFit" />
+        <text class="legend-name">{{item.categoryName}}</text>
+        <text class="legend-percent">{{item.percent}}%</text>
+        <text class="legend-amount">¥{{item.totalText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类排行 -->
+  <view class="rank-card card">
+    <text class="section-title">{{statType === 'expense' ? '支出' : '收入'}}排行</text>
+    <view wx:if="{{categoryList.length === 0}}" class="empty-state">
+      <image class="empty-icon-img" src="/images/icons/chart.svg" mode="aspectFit" />
+      <text class="empty-text">本月暂无{{statType === 'expense' ? '支出' : '收入'}}记录</text>
+    </view>
+    <view wx:for="{{categoryList}}" wx:key="categoryId" class="rank-item">
+      <view class="rank-left">
+        <text class="rank-index">{{index + 1}}</text>
+        <image class="rank-icon-img" src="{{item.icon}}" mode="aspectFit" />
+        <text class="rank-name">{{item.categoryName}}</text>
+      </view>
+      <view class="rank-right">
+        <view class="rank-bar-wrap">
+          <view class="rank-bar" style="width: {{item.barWidth}}%; background: {{item.color}};"></view>
+        </view>
+        <text class="rank-amount">¥{{item.totalText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

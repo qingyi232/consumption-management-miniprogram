@@ -1,0 +1,178 @@
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+}
+
+.filter-tabs {
+  display: flex;
+  background: #f0f4f3;
+  border-radius: 16rpx;
+  padding: 4rpx;
+}
+
+.filter-tab {
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: #999;
+  border-radius: 14rpx;
+}
+
+.filter-tab.active {
+  background: #ffffff;
+  color: #52b788;
+  font-weight: 600;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+
+.month-picker {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  background: #f0f4f3;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.picker-arrow {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: #999;
+}
+
+.month-summary {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-label {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.summary-value {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.summary-divider {
+  width: 1rpx;
+  height: 50rpx;
+  background: #e8ebe9;
+}
+
+.export-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  padding: 8rpx 0 16rpx;
+}
+
+.export-btn {
+  padding: 12rpx 32rpx;
+  background: rgba(82, 183, 136, 0.08);
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #52b788;
+}
+
+.bill-canvas {
+  position: fixed;
+  left: -9999rpx;
+  top: 0;
+  width: 750rpx;
+  height: 1200rpx;
+}
+
+.day-group {
+  margin-bottom: 8rpx;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 8rpx;
+}
+
+.day-date {
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.day-total {
+  font-size: 22rpx;
+}
+
+.day-records {
+  padding: 8rpx 24rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  overflow: hidden;
+}
+
+.record-icon {
+  font-size: 32rpx;
+  width: 56rpx;
+  height: 56rpx;
+  background: #f8faf9;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.record-category {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.record-remark {
+  max-width: 320rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4rpx;
+}
+
+.record-amount {
+  font-size: 30rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}

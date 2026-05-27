@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="page-header">
+    <view class="page-title-row">
+      <image class="page-title-icon" src="/images/icons/target.svg" mode="aspectFit" />
+      <text class="page-title">我的储蓄目标</text>
+    </view>
+    <text class="page-desc">设定目标，记录每一步进展</text>
+  </view>
+
+  <!-- 新建目标按钮 -->
+  <view class="add-btn" bindtap="showAddForm">
+    <text>+ 新建储蓄目标</text>
+  </view>
+
+  <!-- 新建表单弹层 -->
+  <view class="modal-mask" wx:if="{{showForm}}" bindtap="hideForm"></view>
+  <view class="modal-form" wx:if="{{showForm}}">
+    <text class="modal-title">新建储蓄目标</text>
+    <view class="form-group">
+      <text class="form-label">目标名称</text>
+      <input class="form-input-field" placeholder="如：旅游基金" value="{{formName}}" bindinput="onFormNameInput" maxlength="20" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">目标金额</text>
+      <view class="form-amount-row">
+        <text>¥</text>
+        <input class="form-input-field" type="digit" placeholder="0.00" value="{{formTarget}}" bindinput="onFormTargetInput" />
+      </view>
+    </view>
+    <view class="modal-actions">
+      <text class="modal-cancel" bindtap="hideForm">取消</text>
+      <text class="modal-confirm" bindtap="createSaving">创建</text>
+    </view>
+  </view>
+
+  <!-- 目标列表 -->
+  <view wx:if="{{savings.length === 0 && !showForm}}" class="empty-state card">
+      <image class="empty-icon-img" src="/images/icons/target.svg" mode="aspectFit" />
+    <text class="empty-text">还没有储蓄目标，创建一个吧</text>
+  </view>
+
+  <view wx:for="{{savings}}" wx:key="_id" class="saving-card card">
+    <view class="saving-header">
+      <view class="saving-title-row">
+        <text class="saving-name">{{item.name}}</text>
+        <text class="saving-status {{item.completed ? 'completed' : ''}}">{{item.completed ? '已达成' : '进行中'}}</text>
+      </view>
+      <view class="saving-progress-info">
+        <text class="saving-current text-green">¥{{item.currentText}}</text>
+        <text class="saving-separator"> / </text>
+        <text class="saving-target">¥{{item.targetText}}</text>
+      </view>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="saving-progress-bar">
+      <view class="saving-progress-fill {{item.completed ? 'done' : ''}}" style="width: {{item.percent > 100 ? 100 : item.percent}}%"></view>
+    </view>
+    <text class="saving-percent-text">{{item.percent}}%</text>
+
+    <!-- 操作按钮 -->
+    <view class="saving-actions" wx:if="{{!item.completed}}">
+      <button class="saving-add-btn" bindtap="addFund" data-id="{{item._id}}">+ 存入</button>
+    </view>
+
+    <!-- 存入记录 -->
+    <view class="saving-logs" wx:if="{{item.logs && item.logs.length > 0}}">
+      <text class="logs-title">最近记录</text>
+      <view wx:for="{{item.logs}}" wx:for-item="log" wx:key="date" class="log-item">
+        <text class="log-date text-gray text-sm">{{log.date}}</text>
+        <text class="log-amount text-green">+¥{{log.amountText}}</text>
+        <text class="log-note text-sm text-gray" wx:if="{{log.note}}">{{log.note}}</text>
+      </view>
+    </view>
+
+    <!-- 删除 -->
+    <view class="saving-delete" bindtap="deleteSaving" data-id="{{item._id}}">
+      <text class="text-gray text-sm">删除目标</text>
+    </view>
+  </view>
+</view>

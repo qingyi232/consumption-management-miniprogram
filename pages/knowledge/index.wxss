@@ -1,0 +1,121 @@
+.page-intro {
+  text-align: center;
+  padding: 24rpx 0 16rpx;
+}
+
+.intro-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.intro-desc {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.tag-scroll {
+  white-space: nowrap;
+  margin-bottom: 24rpx;
+}
+
+.tag-list {
+  display: inline-flex;
+  padding: 8rpx 0;
+}
+
+.knowledge-tag {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #666;
+  background: #ffffff;
+  margin-right: 16rpx;
+  border: 2rpx solid #e8ebe9;
+}
+
+.knowledge-tag.active {
+  background: linear-gradient(135deg, #52b788, #74c69d);
+  color: #ffffff;
+  border-color: #52b788;
+}
+
+.knowledge-card {
+  padding: 28rpx 32rpx;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+}
+
+.card-emoji {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.card-title-wrap {
+  flex: 1;
+}
+
+.card-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2d3436;
+  margin-bottom: 4rpx;
+}
+
+.card-tag-label {
+  font-size: 20rpx;
+  color: #52b788;
+  background: rgba(82, 183, 136, 0.1);
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.card-expand {
+  font-size: 24rpx;
+  color: #ccc;
+  padding: 8rpx;
+}
+
+.card-summary {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #999;
+  line-height: 1.6;
+}
+
+.card-content {
+  margin-top: 16rpx;
+  font-size: 27rpx;
+  color: #555;
+  line-height: 1.8;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #f0f4f3;
+}
+
+.card-tips {
+  margin-top: 16rpx;
+  padding: 20rpx;
+  background: rgba(82, 183, 136, 0.06);
+  border-radius: 16rpx;
+  border-left: 6rpx solid #52b788;
+}
+
+.tips-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #52b788;
+  margin-bottom: 8rpx;
+}
+
+.tips-text {
+  font-size: 25rpx;
+  color: #666;
+  line-height: 1.8;
+}
